@@ -530,6 +530,21 @@ button, input, select, textarea {
   box-shadow: 0 14px 32px rgba(245, 211, 0, 0.42);
 }
 
+.btn-hero-call-alt {
+  background: rgba(255, 255, 255, 0.14);
+  color: var(--white);
+  border: 2px solid rgba(255, 255, 255, 0.65);
+  padding: 13px 22px;
+  font-size: 0.96rem;
+  backdrop-filter: blur(6px);
+}
+
+.btn-hero-call-alt:hover {
+  background: var(--white);
+  color: var(--navy-dark);
+  border-color: var(--white);
+}
+
 .btn-hero-whatsapp {
   background: var(--green);
   color: var(--white);
@@ -1079,6 +1094,38 @@ button, input, select, textarea {
   background: var(--green);
   border-radius: 2px;
   opacity: 0.7;
+}
+
+.about-call-group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+}
+
+.about-call-sep {
+  color: var(--text-muted);
+  font-weight: 700;
+}
+
+.strip-phones {
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.strip-phone-sep {
+  color: var(--green);
+  font-weight: 700;
+}
+
+.strip-phone-link:hover {
+  color: var(--green-dark);
+}
+
+.contact-phones {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
 }
 
 .strip-phone-link:hover .strip-num {
