@@ -73,8 +73,20 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Subtle scroll reveal animation
+  // Subtle scroll reveal animation (also reveals anything already passed on fast jumps)
   const revealEls = document.querySelectorAll(".reveal");
+  const revealPassed = () => {
+    const triggerBottom = window.innerHeight + 80;
+    revealEls.forEach((el) => {
+      if (!el.classList.contains("visible")) {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < triggerBottom) {
+          el.classList.add("visible");
+        }
+      }
+    });
+  };
+
   if ("IntersectionObserver" in window && revealEls.length > 0) {
     const observer = new IntersectionObserver(
       (entries) => {
@@ -85,9 +97,11 @@ document.addEventListener("DOMContentLoaded", () => {
           }
         });
       },
-      { threshold: 0.12, rootMargin: "0px 0px -30px 0px" }
+      { threshold: 0.01, rootMargin: "0px 0px 80px 0px" }
     );
     revealEls.forEach((el) => observer.observe(el));
+    window.addEventListener("scroll", revealPassed, { passive: true });
+    revealPassed();
   } else {
     revealEls.forEach((el) => el.classList.add("visible"));
   }
