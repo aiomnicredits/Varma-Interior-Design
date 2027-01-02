@@ -10,4 +10,4 @@ Allow: /og-image.jpg
 Allow: /site.webmanifest
 Allow: /assets/
 
-Sitemap: https://varma-interior-design.vercel.app/sitemap.xml
+Sitemap: https://www.varmainteriordesign.com/sitemap.xml
